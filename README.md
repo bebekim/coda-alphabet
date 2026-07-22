@@ -4,7 +4,7 @@ Config-driven rewrite of the [Project CETI `sw-combinatoriality`](https://github
 notebook pipeline (rhythm / tempo / rubato / ornamentation / information capacity),
 plus a compression-lineage lab for sperm whale coda sequences.
 
-Design spec: [`../project-ceti/Specs/coda-alphabet-plan.md`](../project-ceti/Specs/coda-alphabet-plan.md).
+Design spec: [`Specs/coda-alphabet-plan.md`](Specs/coda-alphabet-plan.md).
 
 Lives as a sibling of `project-ceti/` (which holds the upstream Project-CETI
 clones); source configs reference the clone data via `project-ceti/`-prefixed
