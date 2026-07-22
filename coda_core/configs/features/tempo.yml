@@ -1,0 +1,44 @@
+name: tempo
+description: >
+  Tempo feature: coda-duration classes derived from KDE minima, cross-checked
+  with a Gaussian mixture. Ported from sw-combinatoriality 2-tempo.ipynb.
+  Faithful-port note: the notebook's GMM cell referenced an undefined
+  `omit_zeros` variable (leftover kernel state from a deleted cell); here the
+  GMM is fed the same filtered durations as the KDE.
+
+# Clan whose codas define the tempo classes (paper uses EC1 only).
+clan: EC1
+
+# "Anomalous annotation" duration bounds in seconds, STRICT inequalities
+# (notebook: d > 0.1 and d < 1.75).
+duration_bounds:
+  min: 0.1
+  max: 1.75
+
+kde:
+  kernel: gaussian
+  # Width of each Gaussian bump; THE parameter deciding how many tempo
+  # clusters appear. Paper value 0.035 -> 5 maxima, 4 minima.
+  bandwidth: 0.035
+  # Evaluation grid for the density curve (seconds). Cutoffs are quantized
+  # to this grid, so `step` limits cutoff resolution.
+  grid:
+    start: 0.1
+    stop: 1.75
+    step: 0.01
+
+# Independent cross-check that durations form 5 clusters.
+gmm:
+  n_components: 5
+  random_state: 0
+
+# Robustness checks: DISABLED by default so the job reproduces the paper.
+# Enable to test whether the "5 tempo classes" conclusion survives other
+# analysis choices — this is the entry point for challenging the
+# categorisation.
+robustness:
+  enabled: false
+  # KDE bandwidths -> number of minima/maxima found at each.
+  bandwidths: [0.02, 0.025, 0.03, 0.035, 0.04, 0.05, 0.06]
+  # GMM component counts -> BIC/AIC model selection (lower BIC wins).
+  gmm_components: [2, 3, 4, 5, 6, 7, 8]

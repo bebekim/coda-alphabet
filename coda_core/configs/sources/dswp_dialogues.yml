@@ -1,0 +1,42 @@
+name: dswp_dialogues
+description: Sperm whale coda exchanges (dialogues) between whales, in recorded order
+# Path relative to the project-ceti workspace root (or absolute).
+path: project-ceti/sw-combinatoriality/data/sperm-whale-dialogues.csv
+format: csv
+encoding: utf-8-sig
+conventions:
+  file_root: "rec[:6]  # first 6 chars of REC group rows into one recording session"
+columns:
+  REC: str           # recording/file identifier
+  nClicks: int
+  Duration: float    # seconds
+  ICI1: float        # up to ICI28; ICI(k) valid for k < nClicks
+  ICI2: float
+  ICI3: float
+  ICI4: float
+  ICI5: float
+  ICI6: float
+  ICI7: float
+  ICI8: float
+  ICI9: float
+  ICI10: float
+  ICI11: float
+  ICI12: float
+  ICI13: float
+  ICI14: float
+  ICI15: float
+  ICI16: float
+  ICI17: float
+  ICI18: float
+  ICI19: float
+  ICI20: float
+  ICI21: float
+  ICI22: float
+  ICI23: float
+  ICI24: float
+  ICI25: float
+  ICI26: float
+  ICI27: float
+  ICI28: float
+  Whale: int         # integer whale id within this dataset
+  TsTo: float        # timestamp (seconds) of the coda within the recording

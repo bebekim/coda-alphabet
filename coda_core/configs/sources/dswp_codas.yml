@@ -1,0 +1,25 @@
+name: dswp_codas
+description: Dominica Sperm Whale Project annotated codas (traditional types, clans, units)
+# Path relative to the project-ceti workspace root (or absolute).
+path: project-ceti/sw-combinatoriality/data/DominicaCodas.csv
+format: csv
+encoding: utf-8-sig
+columns:
+  codaNUM2018: str   # unique coda identifier
+  Date: str
+  nClicks: int
+  Duration: float    # seconds; sum of ICIs
+  ICI1: float        # inter-click intervals, seconds; ICI(k) valid for k < nClicks
+  ICI2: float
+  ICI3: float
+  ICI4: float
+  ICI5: float
+  ICI6: float
+  ICI7: float
+  ICI8: float
+  ICI9: float
+  CodaType: str      # traditional timing-based type (1+1+3, 5R1, ...; *-NOISE = noisy)
+  Clan: str          # vocal clan (EC1, EC2)
+  Unit: str          # social unit name
+  UnitNum: str
+  IDN: str           # individual whale identifier

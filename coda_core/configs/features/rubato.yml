@@ -1,0 +1,40 @@
+name: rubato
+description: >
+  Rubato feature: tempo drift between consecutive same-whale codas, drift
+  consistency across coda triples, and duration matching in overlapping
+  (choral) codas. Ported from sw-combinatoriality 4-rubato.ipynb.
+  Improvements over the notebook: permutation nulls are seeded, and all
+  gates/cutoffs are declared here instead of cell literals.
+
+# Consecutive-coda pairing (notebook cell 5): scan up to max_lookahead rows
+# ahead; the FIRST row by the same whale in the same session, starting within
+# max_time_gap_s and with |click-count difference| < max_click_diff (strict),
+# becomes the follow-up. Ornamented durations are de-ornamented (ornament_ici
+# subtracted) before pairing is recorded.
+pairing:
+  max_lookahead: 4
+  max_time_gap_s: 6.0
+  max_click_diff: 3
+
+# Tempo-class cutoffs for null-model bucket keys ("rhythm-tempoClass").
+# Paper values from the tempo feature; NOT recomputed here — swap to test
+# alternative categorisations.
+tempo_cutoffs: [0.45, 0.61, 0.93, 1.08]
+
+# Drift consistency across same-whale coda triples (cell 14): the third coda
+# must start within this span of the first.
+triples:
+  max_time_span_s: 15.0
+
+# Overlapping (choral) pairs (cell 17): rows where coda i starts while coda
+# i-1 is still sounding; pairs with |duration difference| >=
+# max_duration_diff_s are dropped from the statistic.
+overlap:
+  max_duration_diff_s: 0.3
+
+# Permutation null model (cells 9-12, 19-21): redraw each pair's second
+# duration from the same (rhythm, tempo-class) bucket, n_iter times.
+# The notebook was unseeded; the seed makes runs reproducible.
+permutation:
+  n_iter: 10000
+  random_state: 42

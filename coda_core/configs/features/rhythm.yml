@@ -1,0 +1,65 @@
+name: rhythm
+description: >
+  Rhythm feature: normalized cumulative click-position patterns per coda,
+  18 rhythm type centroids, and per-coda rhythm assignment.
+  Ported from sw-combinatoriality 3-rhythm.ipynb.
+
+# Clan whose codas define the centroids (paper uses EC1 only).
+clan: EC1
+
+# Traditional CodaType -> rhythm id. -1 marks NOISE types (excluded).
+# DECLARED, not hardcoded: swap this map to test alternative categorisations.
+# Note: ids shared by multiple types use the FIRST type listed as the centroid
+# representative. The original notebook iterated an unordered set, making its
+# choice nondeterministic; the representatives below (4R2 for id 3, 5R2 for
+# id 6, 8R for id 12) were reverse-engineered to match the shipped mean_codas.p
+# exactly (MSE = 0), so this config reproduces the paper's artifacts
+# deterministically. Reorder to explore alternatives.
+coda_type_map:
+  "3D": 0
+  "3R": 1
+  "4D": 2
+  "4R2": 3
+  "4R1": 3
+  "1+31": 4
+  "1+32": 4
+  "1+1+3": 5
+  "5R2": 6
+  "5R1": 6
+  "5R3": 6
+  "2+3": 7
+  "6R": 8
+  "6i": 9
+  "7D1": 10
+  "7D2": 10
+  "7i": 11
+  "8R": 12
+  "8D": 12
+  "8i": 13
+  "9R": 14
+  "9i": 15
+  "10R": 16
+  "10i": 17
+  "1-NOISE": -1
+  "2-NOISE": -1
+  "3-NOISE": -1
+  "4-NOISE": -1
+  "5-NOISE": -1
+  "6-NOISE": -1
+  "7-NOISE": -1
+  "8-NOISE": -1
+  "9-NOISE": -1
+  "10-NOISE": -1
+
+assignment:
+  # Codas whose click count has no same-length centroid (e.g. >10 clicks)
+  # are assigned this rhythm id. Reproduces the shipped rhythms.p exactly.
+  overflow_rhythm_id: 17
+  # Distance between a coda's normalized pattern and a centroid.
+  distance: mse
+
+dendrogram:
+  # Pad normalized patterns to this length with zeros before linkage
+  # (longest traditional coda has 10 clicks), then Ward linkage.
+  pad_length: 10
+  linkage_method: ward
